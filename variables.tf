@@ -284,10 +284,10 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.applications : (
-        v.description == null || (length(v.description) <= 1024)
+        v.description == null || (length(v.description) >= 0 && length(v.description) <= 1024)
       )
     ])
-    error_message = "must be at most 1024 characters"
+    error_message = "must be between 0 and 1024 characters"
   }
   validation {
     condition = alltrue([
